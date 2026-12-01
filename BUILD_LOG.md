@@ -1789,3 +1789,20 @@ it does; each step below was reproduced before it was fixed.
   docs/future/multi-agent-ingestion.md.
 - Graph unchanged: 26 nodes, 59 edges. Tests: 50 passed, 7 skipped,
   0 failed.
+
+## 2026-12-01 - Two edges added from new group-attributed reports
+
+- Owner asked for more reports that name APT29, APT28 or Lazarus Group,
+  then approved two edges from a shortlist of seven sources
+  (docs/edge-audit.md, "Additions, 2026-12-01").
+- Added: APT29 `T1204.002 -> T1547.001` (Mandiant Trello, 0.8) and
+  Lazarus Group `T1204.002 -> T1078` (Kaspersky ThreatNeedle, 0.55),
+  both TEMPORALLY_PRECEDES. Lazarus Group had no semantic edge since
+  the 2026-10-26 audit.
+- Rejected with reasons in the audit file: APT29 Domain Admin edge
+  (T1649, not T1078), CISA AA25-141A, Microsoft GooseEgg, two more
+  ThreatNeedle edges; AA23-347A and ESET's 2022 Lazarus post could not
+  be fetched.
+- Rebuilt from today's STIX bundle: structural graph unchanged (26
+  nodes, 54 edges); combined graph 61 edges. Diagrams and the
+  visualization regenerated. Tests: 50 passed, 7 skipped, 0 failed.

@@ -14,9 +14,10 @@ retrieval layer looks those edges up deterministically, and an optional
 LLM rewrites the retrieved facts as a short answer, with a guard that
 rejects some kinds of fabricated output.
 
-It currently holds **5 cited edges** (4 for APT28, 1 for APT29), after a
-2026-10-26 audit removed 12 of the original 17 that their sources did
-not support. See [docs/edge-audit.md](docs/edge-audit.md).
+It currently holds **7 cited edges** (4 for APT28, 2 for APT29, 1 for
+Lazarus Group). A 2026-10-26 audit removed 12 of the original 17 that
+their sources did not support; 2 were added on 2026-12-01 under the
+same rules. See [docs/edge-audit.md](docs/edge-audit.md).
 
 ## What this does NOT do
 
@@ -30,7 +31,7 @@ Read this before anything else in the repo:
   malware a group uses.
 - **It does not predict what an attacker will do next.** An edge says
   "in this one cited report, this group did A, then B". It is not a
-  probability, and 5 edges are far too few to generalise from.
+  probability, and 7 edges are far too few to generalise from.
 - **A multi-hop chain is not an observed intrusion** unless every hop
   comes from the same incident. Chains never mix groups, and the facts
   block warns when a chain joins incidents (ADR 009).
@@ -76,9 +77,11 @@ these facts only and checked by the guard before it is returned.
 
 ## Known limitations
 
-- **Edges**: 5, from 3 reports. Lazarus Group has none. Quotes were
-  extracted with a summarising fetch tool and not yet compared character
-  by character against the sources ([docs/edge-audit.md](docs/edge-audit.md)).
+- **Edges**: 7, from 5 reports. Lazarus Group has one, resting on a
+  Kaspersky assessment. The 2026-10-26 quotes and the ThreatNeedle quote
+  were extracted with a summarising fetch tool and not yet compared
+  character by character against the sources (the Trello quote was
+  checked against the raw page) ([docs/edge-audit.md](docs/edge-audit.md)).
 - **Guard** ([ADR 005, 2026-10-26 amendment](docs/decisions/005-prompt-injection-fact-separation.md)):
   checks edge existence, group, confidence and sample_size against the
   stored facts. Misses edges stated in free prose, groups named in a
@@ -167,11 +170,15 @@ flowchart LR
     T_T1078 -->|"APT28"| T_T1021_001
     T_T1078 -->|"APT28"| T_T1059_001
     T_T1204_002 -->|"APT29"| T_T1059_001
+    T_T1204_002 -.->|"Lazarus Group"| T_T1078
+    T_T1204_002 -.->|"APT29"| T_T1547_001
     linkStyle 0 stroke:#C44E52,stroke-width:2px
     linkStyle 1 stroke:#C44E52,stroke-width:2px
     linkStyle 2 stroke:#C44E52,stroke-width:2px
     linkStyle 3 stroke:#C44E52,stroke-width:2px
     linkStyle 4 stroke:#4C72B0,stroke-width:2px
+    linkStyle 5 stroke:#55A868,stroke-width:2px
+    linkStyle 6 stroke:#4C72B0,stroke-width:2px
 ```
 
 *Edge color by group: APT28 = `#C44E52`, APT29 = `#4C72B0`, Lazarus Group = `#55A868`. Dashed = TEMPORALLY_PRECEDES, solid = CAUSALLY_ENABLES.*
@@ -182,7 +189,7 @@ flowchart LR
 ```
 graph/
   build_graph.py        STIX bundle -> structural MultiDiGraph
-  semantic_edges.py     the 5 audited, cited semantic edges
+  semantic_edges.py     the 7 audited, cited semantic edges
   seed_config.py        fixed seed set: 3 groups, 13 techniques
   generate_diagrams.py  Mermaid diagrams from the built graph
 query/
@@ -269,4 +276,4 @@ Speculative design notes live in `docs/future/` (continuous CTI
 ingestion, detection coverage, scaling). None is implemented or
 planned, and each is gated by a skill's trigger conditions. Not built
 either: a live test of `ClaudeProvider`, CI for the Docker image, and
-any edge beyond the audited five.
+any edge beyond the seven in docs/edge-audit.md.
