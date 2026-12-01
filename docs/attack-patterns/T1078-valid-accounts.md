@@ -95,8 +95,10 @@ flowchart LR
     T_T1003_002["T1003.002<br/>Security Account Manager"]
     T_T1021_001["T1021.001<br/>Remote Desktop Protocol"]
     T_T1059_001["T1059.001<br/>PowerShell"]
+    T_T1204_002["T1204.002<br/>Malicious File"]
     T_T1078 -.->|"TEMPORALLY_PRECEDES<br/>APT28, 0.75"| T_T1003_002
     T_T1078 -->|"CAUSALLY_ENABLES<br/>APT28, 0.85"| T_T1021_001
     T_T1078 -->|"CAUSALLY_ENABLES<br/>APT28, 0.7"| T_T1059_001
+    T_T1204_002 -.->|"TEMPORALLY_PRECEDES<br/>Lazarus Group, 0.55"| T_T1078
 ```
 <!-- END GENERATED -->

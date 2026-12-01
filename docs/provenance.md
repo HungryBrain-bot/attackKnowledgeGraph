@@ -10,7 +10,7 @@ target design.
 | | Structural | Semantic |
 |---|---|---|
 | What | Technique, Tactic and Group nodes; `HAS_TACTIC`, `USES_TECHNIQUE` edges | `TEMPORALLY_PRECEDES`, `CAUSALLY_ENABLES` edges between two techniques, for one group |
-| Count | 26 nodes, 54 edges | 5 edges (4 CAUSALLY_ENABLES, 1 TEMPORALLY_PRECEDES) |
+| Count | 26 nodes, 54 edges | 7 edges (4 CAUSALLY_ENABLES, 3 TEMPORALLY_PRECEDES; count updated 2026-12-01) |
 | Author | MITRE, via `mitreattack-python` | Hand-written in `SEMANTIC_EDGES`, one dict per edge |
 | Source | The enterprise STIX bundle (`data/raw/enterprise-attack.json`) | One fetched report per edge, by URL |
 | Who decides it is true | MITRE | The author, under the rules below |
@@ -50,7 +50,7 @@ module docstring:
 - `confidence`: the author's judgment, 0 to 1, of how directly the quote
   supports the edge. A hand-typed number. No function computes it.
 - `sample_size`: how many listed sources narrate the claim themselves.
-  All 5 edges have 1.
+  All 7 edges have 1.
 
 The rules for adding one are in CLAUDE.md, "Adding or changing an edge".
 In short, an edge is not added when:

@@ -12,8 +12,9 @@ looks edges up deterministically; an optional LLM formats the
 retrieved facts, behind a deterministic guard.
 
 Scoped proof-of-concept, not a platform. No live CTI ingestion, no
-extraction pipeline, no detection or mitigation data. **5 semantic
-edges** exist after the 2026-10-26 audit (docs/edge-audit.md).
+extraction pipeline, no detection or mitigation data. **7 semantic
+edges** exist: 5 kept by the 2026-10-26 audit, 2 added 2026-12-01
+(docs/edge-audit.md).
 
 This is a consolidation-phase project. The open work is owning and
 verifying what exists, not adding to it. Before adding an edge, data
@@ -49,8 +50,8 @@ flowchart LR
 - `graph/semantic_edges.py` - `SEMANTIC_EDGES`, the hand-authored
   TEMPORALLY_PRECEDES / CAUSALLY_ENABLES edges, as Python data. Field
   definitions are in its module docstring. Output:
-  `data/graph_with_semantics.json`, 26 nodes, 59 edges (54 structural,
-  4 CAUSALLY_ENABLES, 1 TEMPORALLY_PRECEDES). Committed, so the API and
+  `data/graph_with_semantics.json`, 26 nodes, 61 edges (54 structural,
+  4 CAUSALLY_ENABLES, 3 TEMPORALLY_PRECEDES). Committed, so the API and
   Docker image never need the STIX bundle. Both exported JSON files
   carry `graph.schema_version` (`SCHEMA_VERSION` in this module);
   `query/graph_loader.py` refuses a file whose version differs. Bump it
@@ -168,7 +169,7 @@ the committed JSON.
   its own guard). To harden the guard: add the probe as a failing test
   first, then fix, then update ADR 005's Known limitations.
 - `test_chain_retrieval.py` - chains on the real graph, plus a small
-  synthetic fixture graph for behavior 5 edges cannot exercise
+  synthetic fixture graph for behavior 7 edges cannot exercise
   (cross-group stitching, two groups on one pair, cross-incident paths).
 - `test_api.py` - FastAPI `TestClient`, no LLM.
 - `test_graph_export.py` - committed JSON carries the current
@@ -179,7 +180,7 @@ the committed JSON.
 - `test_query_layer_against_evtx.py` - real atomic-evtx samples, skips
   until `.claude/skills/fetch-test-logs/fetch_test_logs.py --fetch` is run.
 
-Last full run (2026-11-26): 50 passed, 7 skipped (the live-LLM and
+Last full run (2026-12-01): 50 passed, 7 skipped (the live-LLM and
 EVTX files), 0 failed.
 
 ## Code Review Standards
@@ -276,8 +277,10 @@ removed on 2026-10-26, docs/decisions/004 amendment).
 - Environment: on the owner's Kali machine use the project `.venv`
   (system Python is externally managed). STIX bundle download command
   is in README's Quick Start.
-- Next, in order: the owner explains the 5 edges, the guard and the
-  chain rules closed-book (docs/OWNERSHIP.md); spot-check the 5 quotes
+- 2026-12-01: 2 edges added at the owner's request (APT29 Trello,
+  Lazarus Group ThreatNeedle; docs/edge-audit.md rows 18-19).
+- Next, in order: the owner explains the 7 edges, the guard and the
+  chain rules closed-book (docs/OWNERSHIP.md); spot-check the 7 quotes
   against the sources by hand. Open questions parked in
   docs/edge-audit.md's "Open for Venu" are decisions, not tasks.
 

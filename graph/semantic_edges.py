@@ -190,6 +190,70 @@ SEMANTIC_EDGES = [
             "no longer counted: none was fetched and quoted for this claim."
         ),
     },
+    {
+        "source": "T1204.002",
+        "target": "T1547.001",
+        "edge_type": "TEMPORALLY_PRECEDES",
+        "group_context": "APT29",
+        "incident_id": "apt29-trello-phishing-2022",
+        "confidence": 0.8,
+        "sample_size": 1,
+        "sources": ["Mandiant Trello From the Other Side April 2022"],
+        "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/tracking-apt29-phishing-campaigns/",
+        "source_date": "2022-04-28",
+        "quote": (
+            "BOOMMIC within minutes following the successful execution of "
+            "BEATDROP. ... Prior to executing BOOMMIC APT29 was observed "
+            "creating persistence via a registry key"
+        ),
+        "evidence": (
+            "ADDED 2026-12-01. Mandiant names APT29 itself (clusters "
+            "UNC2652/UNC2542 merged into APT29 in April 2022) for phishing "
+            "of diplomatic entities from January 2022. BEATDROP runs when "
+            "the victim opens the file delivered by HTML smuggling "
+            "(T1204.002). Mandiant narrates, in order: BOOMMIC deployed "
+            "within minutes of BEATDROP executing, and before BOOMMIC ran, "
+            "a `reg add` of an HKCU ...\\CurrentVersion\\Run value 'Java "
+            "Update' pointing at the deployed jucheck.exe (T1547.001). The "
+            "order is stated; that the user execution enabled the Run key "
+            "is not, so TEMPORALLY_PRECEDES. incident_id is our label for "
+            "the campaign Mandiant responded to, not one intrusion; the "
+            "report does not say which victim this sequence came from."
+        ),
+    },
+    {
+        "source": "T1204.002",
+        "target": "T1078",
+        "edge_type": "TEMPORALLY_PRECEDES",
+        "group_context": "Lazarus Group",
+        "incident_id": "threatneedle-defense-2020",
+        "confidence": 0.55,
+        "sample_size": 1,
+        "sources": ["Kaspersky Lazarus targets defense industry with ThreatNeedle February 2021"],
+        "source_url": "https://securelist.com/lazarus-threatneedle/100803/",
+        "source_date": "2021-02-25",
+        "quote": (
+            "One day after the initial infection, the malware operator placed "
+            "the tool onto this host ... started using them for further "
+            "malicious activity."
+        ),
+        "evidence": (
+            "ADDED 2026-12-01. Kaspersky is 'highly confident' ThreatNeedle "
+            "is Lazarus Group only. Order, in one 2020 defense-industry "
+            "intrusion: a host that received the spear-phishing document "
+            "was infected (user opened the malicious document, T1204.002); "
+            "a day later Responder was run on it; several days later "
+            "lateral movement began from it, and Kaspersky assesses the "
+            "credentials taken there were then used ('net use' with a "
+            "user name and password, T1078). Three things are inferred, "
+            "which is why the score is low: that this host's infection "
+            "came from opening the document (the report says it 'had "
+            "received' it), that credentials were obtained ('we assess'), "
+            "and the T1078 mapping for their use. The theft itself is "
+            "Responder (T1557.001) and the movement is net use/WMIC, "
+            "neither a seed technique, so no T1021.001 edge."
+        ),
+    },
 ]
 
 

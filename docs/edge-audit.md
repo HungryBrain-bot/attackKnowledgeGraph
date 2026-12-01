@@ -71,11 +71,13 @@ now carries.
   "executing the phishing payload preceded Domain Admin, in under 12
   hours" - a real, quotable edge, but a new one, so it was not added
   in a consolidation pass. Decide deliberately whether to add it.
+  (2026-12-01: decided against; it maps to T1649, see Additions.)
 - **Andariel.** Rows 16 and 17 are real behavior with a good quote,
   attributed to the wrong group. Andariel is not a seed group, so
   re-homing them would widen scope.
 - **Lazarus Group now has no semantic edges.** The structural
-  `USES_TECHNIQUE` data for it is unchanged.
+  `USES_TECHNIQUE` data for it is unchanged. (2026-12-01: it now has
+  one, row 19.)
 - **ARTEX Phase 1 (2026-11-07): no edge added.** Microsoft's
   2026-11-05 post ("Threat actors use agentic AI tooling to find and
   abuse exposed secrets") narrates a real sequence, GitHub secret search
@@ -101,3 +103,49 @@ now carries.
   techniques. Same open question as Phases 1 and 2. The detection work
   went to detection_As_Code (rules B8-B13,
   docs/threats/artex-phase3-identity.md).
+
+# Additions, 2026-12-01
+
+Venu asked for more group-attributed reports (2026-12-01) and approved
+the two edges below from a shortlist. Same rules as the audit above:
+the source names the seed group, and a sentence narrates the order of
+two *seed* techniques. Seven sources were checked; the rejected ones
+and why are listed after the table.
+
+How each was read: the Mandiant page was downloaded as raw HTML and
+the quote matched character for character. Securelist refused a raw
+download from this environment, so the Kaspersky quote fragments were
+confirmed as exact matches through a fetch tool (two independent
+fetches); a person has not compared them against the page yet.
+
+| # | Edge | Group | Status | Source | Quote (verbatim, under 25 words) | Incident ID | Note |
+|---|---|---|---|---|---|---|---|
+| 18 | `T1204.002 -> T1547.001` | APT29 | **ADDED** (0.8, precedes) | [Mandiant, 2022-04-28](https://cloud.google.com/blog/topics/threat-intelligence/tracking-apt29-phishing-campaigns/) | "BOOMMIC within minutes following the successful execution of BEATDROP. ... Prior to executing BOOMMIC APT29 was observed creating persistence via a registry key" | apt29-trello-phishing-2022 | Mandiant names APT29 itself. The key is HKCU ...\CurrentVersion\Run "Java Update". Order stated, cause not. Campaign label; the report does not name the victim the sequence came from. |
+| 19 | `T1204.002 -> T1078` | Lazarus Group | **ADDED** (0.55, precedes) | [Kaspersky, 2021-02-25](https://securelist.com/lazarus-threatneedle/100803/) | "One day after the initial infection, the malware operator placed the tool onto this host ... started using them for further malicious activity." | threatneedle-defense-2020 | Kaspersky is "highly confident" ThreatNeedle is Lazarus only. Inferred: the host's infection came from opening the document (it "had received" it), the credential theft ("we assess", via Responder, T1557.001), and T1078 for the `net use` with those credentials. |
+
+Checked and not added:
+
+- **APT29 `T1204.002 -> T1078`** (the row 8 open question). The Trello
+  quote is exact, but Domain Admin came from forged AD CS certificates
+  (ESC1), which is T1649, not T1078. Closed: not added.
+- **Lazarus Group `T1204.002 -> T1547.001`** (ThreatNeedle). The
+  Startup-folder shortcut is in a file list, not in the sentence that
+  narrates the order, and describes the dropper's design rather than
+  one intrusion.
+- **Lazarus Group `T1078 -> T1105`** (ThreatNeedle router). The malware
+  was copied inside the network, which is T1570, not T1105.
+- **CISA AA25-141A** (APT28, government attribution). Narrates RDP then
+  an NTDS.dit dump (T1003.003, not seed) and PowerShell used to make
+  zips (one step, the row 9 flaw). No seed-to-seed order.
+- **Microsoft GooseEgg, 2024-04-22** (APT28 / Forest Blizzard). Order is
+  privilege escalation (T1068, not seed) then saving registry hives;
+  which hives is only in an image.
+- **CISA AA23-347A** (APT29, TeamCity) and **ESET's Amazon-themed
+  Lazarus campaigns (2022)**: could not be fetched. Unverified, not
+  counted.
+
+What the search showed: well-attributed reports are not scarce. Most
+of what they narrate is between techniques outside the 13 seeds
+(T1003.003, T1557.001, T1649, T1570, T1068), so reading more reports
+mostly produces rejections. Widening the seed list is a scope decision
+for the owner, not a task.

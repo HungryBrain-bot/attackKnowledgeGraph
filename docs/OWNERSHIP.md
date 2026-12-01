@@ -10,7 +10,7 @@ A graph of 13 ATT&CK techniques and 3 groups where each semantic edge
 says "in this cited report, this group did A, then B", with the quote
 that proves it.
 
-## The 5 edges
+## The 7 edges
 
 1. **APT28, Valid Accounts -> RDP (enables).** In Volexity's Nearest
    Neighbor case (Feb 2022), APT28 used privileged credentials to RDP
@@ -29,6 +29,18 @@ that proves it.
 5. **APT29, Malicious File -> PowerShell (enables).** In the November
    2016 PowerDuke campaign, victims opened a shortcut (LNK) file that
    ran PowerShell to drop a backdoor.
+6. **APT29, Malicious File -> Run key (precedes).** Added 2026-12-01.
+   In Mandiant's 2022 Trello report, BEATDROP ran when the victim
+   opened the smuggled file; within minutes BOOMMIC was deployed, and
+   before it ran APT29 added an HKCU Run value "Java Update". Order
+   only: Mandiant does not say opening the file caused the Run key.
+7. **Lazarus Group, Malicious File -> Valid Accounts (precedes).**
+   Added 2026-12-01. In Kaspersky's ThreatNeedle case (2020, defense
+   industry), a host that received the phishing document was infected;
+   a day later Responder ran on it, and days later Lazarus used
+   credentials from it (`net use` with a password) to move laterally.
+   Low confidence (0.55): the infection-by-opening, the credential
+   theft ("we assess") and the T1078 mapping are all inferred.
 
 Edges 1-3 are one incident, so `T1078 -> T1021.001 -> T1059.001` is the
 only multi-hop chain that is a real observed sequence.
